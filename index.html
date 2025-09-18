@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>ALL IN 營養搭配指南</title>
+  <style>
+    /* Base styles inspired by the ALL IN brand site */
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #F8FAF8;
+      color: #333;
+      line-height: 1.5;
+    }
+    header {
+      background: #0f422c;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+    .section-title {
+      margin-top: 40px;
+      margin-bottom: 10px;
+      font-size: 22px;
+      color: #0f422c;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #E6EDE9;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #C4D7CB;
+      border-radius: 4px;
+      background: #FAFFFA;
+      color: #333;
+    }
+    .button {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #0f422c;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .results-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .result-box {
+      flex: 1;
+      min-width: 280px;
+      background: #fff;
+      border: 1px solid #E6EDE9;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .result-title {
+      font-size: 18px;
+      color: #0f422c;
+      margin-bottom: 10px;
+    }
+    .product-card {
+      border: 1px solid #E6EDE9;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FDFEFE;
+    }
+    .product-name {
+      font-weight: 600;
+    }
+    .product-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .product-controls button {
+      padding: 4px 8px;
+      border: 1px solid #0f422c;
+      background: transparent;
+      color: #0f422c;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .progress-bar {
+      position: relative;
+      height: 16px;
+      background: #E6EDE9;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-bar span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      display: block;
+      /* color will be injected inline based on percentage */
+    }
+    .progress-label {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #333;
+    }
+    .legend {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+    }
+    .baseline-info {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #666;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .product-tag {
+      background: #eef5f0;
+      color: #0f422c;
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ALL IN 營養搭配指南</h1>
+    <p>依您的條件與需求，推薦最適合的全食方案</p>
+  </header>
+  <div class="container">
+    <!-- User Input Section -->
+    <div class="card">
+      <div class="section-title">輸入您的基礎資料</div>
+      <form id="userForm">
+        <label for="ageGroup">年齡範圍</label>
+        <select id="ageGroup" required>
+          <option value="adult_female">成人女性</option>
+          <option value="adult_male">成人男性</option>
+          <option value="child_4_8">兒童 4–8 歲</option>
+          <option value="child_9_13">兒童 9–13 歲</option>
+        </select>
+        <label for="activity">活動量</label>
+        <select id="activity" required>
+          <option value="low">低</option>
+          <option value="medium" selected>中</option>
+          <option value="high">高</option>
+        </select>
+        <label for="scenario">生活情境</label>
+        <select id="scenario" required>
+          <option value="breakfast">早餐代餐</option>
+          <option value="lunch">午餐/晚餐替代</option>
+          <option value="high_activity">健身/高活動日</option>
+          <option value="late_night">加班/宵夜</option>
+          <option value="school_lunch">兒童校園午餐</option>
+          <option value="after_school">兒童放學點心</option>
+        </select>
+        <label for="goal">目標(可選)</label>
+        <select id="goal">
+          <option value="none">—</option>
+          <option value="weight">控制體重</option>
+          <option value="muscle">增肌修復</option>
+          <option value="gut">腸道健康</option>
+          <option value="balance">均衡飲食</option>
+        </select>
+        <button type="submit" class="button">查看建議組合</button>
+      </form>
+    </div>
+    <!-- Results Section -->
+    <div class="results-wrapper" id="resultsSection" style="display:none;">
+      <!-- Recommended combination -->
+      <div class="result-box" id="recommendBox">
+        <div class="result-title">推薦組合</div>
+        <div id="recommendContent"></div>
+      </div>
+      <!-- Custom selection -->
+      <div class="result-box" id="customBox">
+        <div class="result-title">自選組合</div>
+        <div id="customControls"></div>
+        <div id="customSummary"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Baseline nutrient requirements by cohort
+    const nutrientBaselines = {
+      adult_female: { calories: 2000, protein: 46, fiber: 26 },
+      adult_male: { calories: 2800, protein: 56, fiber: 32 },
+      child_4_8: { calories: 1400, protein: 19, fiber: 18 },
+      child_9_13: { calories: 1800, protein: 34, fiber: 24 }
+    };
+
+    // ALL IN products definitions
+    const products = [
+      { id:'drink_soy', series:'全食飲', name:'黃豆飲', unit:'1罐', calories:133.8, protein:12.2, fiber:10.5, 
+        ingredients:['非基改黃豆'], value_tags:['高蛋白','卵磷脂','腸道友善'] },
+      { id:'drink_black', series:'全食飲', name:'黑五飲', unit:'1罐', calories:146, protein:10.2, fiber:12.2, 
+        ingredients:['黑豆','黑芝麻','黑米','黑棗','黑木耳'], value_tags:['抗氧化','高纖維','多酚'] },
+      { id:'drink_red', series:'全食飲', name:'紅棗核桃飲', unit:'1罐', calories:157.6, protein:8.4, fiber:7.4, 
+        ingredients:['黃豆','紅棗','核桃','糙米'], value_tags:['健康油脂','多酚','補氣養血'] },
+      { id:'drink_almond', series:'全食飲', name:'杏仁糙米飲', unit:'1罐', calories:229, protein:11.9, fiber:7.4, 
+        ingredients:['黃豆','杏仁','糙米'], value_tags:['堅果脂肪','全穀膳食纖維'] },
+      { id:'noodle_edamame', series:'全方麵', name:'毛豆麵', unit:'1份', calories:319, protein:14.4, fiber:9.8, 
+        ingredients:['杜蘭小麥','毛豆'], value_tags:['高蛋白','高纖','健身族群'] },
+      { id:'noodle_pumpkin', series:'全方麵', name:'南瓜麵', unit:'1份', calories:329, protein:12.6, fiber:4.2, 
+        ingredients:['杜蘭小麥','南瓜'], value_tags:['β-胡蘿蔔素','抗氧化'] },
+      { id:'bread_soy', series:'小全頭', name:'黃豆小全頭', unit:'1顆', calories:35.2, protein:2.0, fiber:0.6, 
+        ingredients:['黃豆','蓮藕白米'], value_tags:['植物蛋白','異黃酮'] },
+      { id:'bread_edamame', series:'小全頭', name:'毛豆小全頭', unit:'1顆', calories:33.2, protein:2.0, fiber:0.9, 
+        ingredients:['毛豆','蓮藕白米'], value_tags:['植物蛋白','高纖'] },
+      { id:'bread_pumpkin', series:'小全頭', name:'南瓜小全頭', unit:'1顆', calories:34.1, protein:1.8, fiber:0.3, 
+        ingredients:['南瓜','蓮藕白米'], value_tags:['β-胡蘿蔔素','能量來源'] },
+      { id:'bread_purple', series:'小全頭', name:'紫薯小全頭', unit:'1顆', calories:35.7, protein:1.8, fiber:0.4, 
+        ingredients:['紫心甘薯','蓮藕白米'], value_tags:['花青素','抗氧化'] },
+      { id:'butter_cashew', series:'厚果醬', name:'腰果醬', unit:'1匙', calories:61.5, protein:2.0, fiber:0, 
+        ingredients:['腰果'], value_tags:['單元不飽和脂肪','鎂','鋅'] },
+      { id:'butter_pistachio', series:'厚果醬', name:'開心腰果醬', unit:'1匙', calories:61.5, protein:2.0, fiber:0, 
+        ingredients:['開心果','腰果'], value_tags:['抗氧化','多酚'] }
+    ];
+
+    // Recommended combinations (cohort + scenario)
+    const recommendations = {
+      adult_female: {
+        breakfast: { items: { 'drink_soy':1, 'bread_pumpkin':4 } },
+        lunch: { items: { 'noodle_edamame':1, 'drink_almond':1 } },
+        high_activity: { items: { 'noodle_edamame':1, 'drink_soy':1, 'bread_edamame':4 } },
+        late_night: { items: { 'drink_soy':1, 'bread_edamame':2 } }
+      },
+      adult_male: {
+        breakfast: { items: { 'drink_soy':1, 'bread_edamame':4 } },
+        lunch: { items: { 'noodle_edamame':1, 'drink_soy':1, 'bread_edamame':4 } },
+        high_activity: { items: { 'noodle_edamame':1, 'drink_soy':1, 'bread_edamame':6 } },
+        late_night: { items: { 'noodle_pumpkin':1, 'bread_pumpkin':4, 'butter_cashew':1 } }
+      },
+      child_4_8: {
+        school_lunch: { items: { 'drink_soy':1, 'bread_edamame':2 } },
+        after_school: { items: { 'drink_red':1, 'bread_pumpkin':1 } }
+      },
+      child_9_13: {
+        school_lunch: { items: { 'noodle_edamame':1, 'drink_black':1, 'bread_edamame':2 } },
+        after_school: { items: { 'drink_soy':1, 'bread_edamame':2 } }
+      }
+    };
+
+    // Helper to get product by id
+    function getProduct(id) {
+      return products.find(p => p.id === id);
+    }
+
+    // Compute totals of a product set
+    function computeTotals(items) {
+      let total = { calories:0, protein:0, fiber:0 };
+      for (const [id, qty] of Object.entries(items)) {
+        const prod = getProduct(id);
+        total.calories += prod.calories * qty;
+        total.protein += prod.protein * qty;
+        total.fiber += (prod.fiber || 0) * qty;
+      }
+      return total;
+    }
+
+    // Display progress bars
+    function buildProgressBars(totals, baseline) {
+      // compute percentage
+      const calPct = Math.min(totals.calories / baseline.calories * 100, 150);
+      const protPct = Math.min(totals.protein / baseline.protein * 100, 150);
+      const fibPct = Math.min(totals.fiber / baseline.fiber * 100, 150);
+      // helper to pick color based on percentage relative to baseline
+      function getColor(pct) {
+        if (pct >= 100) return '#76ba99'; // green when fully met or exceeded
+        if (pct >= 60) return '#f4d861'; // yellow when moderately fulfilled
+        return '#c4d7cb'; // grey for low coverage
+      }
+      const calColor = getColor(calPct);
+      const protColor = getColor(protPct);
+      const fibColor = getColor(fibPct);
+      return `
+        <div class="progress-label">熱量 ${totals.calories.toFixed(0)} kcal (${calPct.toFixed(1)}%)</div>
+        <div class="progress-bar"><span style="width:${calPct}% ; background:${calColor}"></span></div>
+        <div class="progress-label">蛋白質 ${totals.protein.toFixed(1)} g (${protPct.toFixed(1)}%)</div>
+        <div class="progress-bar"><span style="width:${protPct}% ; background:${protColor}"></span></div>
+        <div class="progress-label">膳食纖維 ${totals.fiber.toFixed(1)} g (${fibPct.toFixed(1)}%)</div>
+        <div class="progress-bar"><span style="width:${fibPct}% ; background:${fibColor}"></span></div>
+        <div class="legend">* 顏色代表覆蓋率：綠 ≥100%，黃 60–99%，灰 <60%</div>
+      `;
+    }
+
+    // Event: handle form submission
+    document.getElementById('userForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const ageGroup = document.getElementById('ageGroup').value;
+      const scenario = document.getElementById('scenario').value;
+      const baseline = nutrientBaselines[ageGroup];
+      let rec;
+      if (recommendations[ageGroup] && recommendations[ageGroup][scenario]) {
+        rec = recommendations[ageGroup][scenario];
+      } else {
+        // fallback: first key
+        rec = Object.values(recommendations[ageGroup])[0];
+      }
+      // Build recommended content
+      const recommendContainer = document.getElementById('recommendContent');
+      recommendContainer.innerHTML = '';
+      // baseline information header
+      const baselineInfo = document.createElement('div');
+      baselineInfo.className = 'baseline-info';
+      baselineInfo.textContent = `您的基準：熱量 ${baseline.calories} kcal｜蛋白質 ${baseline.protein} g｜膳食纖維 ${baseline.fiber} g`;
+      recommendContainer.appendChild(baselineInfo);
+      let totals = { calories:0, protein:0, fiber:0 };
+      for (const [id, qty] of Object.entries(rec.items)) {
+        const prod = getProduct(id);
+        // accumulate totals
+        totals.calories += prod.calories * qty;
+        totals.protein += prod.protein * qty;
+        totals.fiber += (prod.fiber || 0) * qty;
+        // create product row
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        // build tags
+        const tags = prod.value_tags && prod.value_tags.length > 0 ? prod.value_tags.map(t => `<span class="product-tag">${t}</span>`).join('') : '';
+        div.innerHTML = `
+          <div style="flex:1;">
+            <span class="product-name">${prod.name}</span>
+            <div class="product-tags">${tags}</div>
+          </div>
+          <span>x ${qty}</span>
+        `;
+        recommendContainer.appendChild(div);
+      }
+      // Add progress bars
+      const barsHTML = buildProgressBars(totals, baseline);
+      const summary = document.createElement('div');
+      summary.innerHTML = barsHTML;
+      recommendContainer.appendChild(summary);
+      // Build custom control section
+      buildCustomControls(ageGroup, baseline);
+      document.getElementById('resultsSection').style.display = 'flex';
+    });
+
+    // Build custom controls for user to adjust
+    function buildCustomControls(ageGroup, baseline) {
+      const ctrlContainer = document.getElementById('customControls');
+      ctrlContainer.innerHTML = '';
+      const quantities = {}; // store quantity selections
+      products.forEach(prod => {
+        quantities[prod.id] = 0;
+        const row = document.createElement('div');
+        row.className = 'product-card';
+        row.innerHTML = `<span class="product-name">${prod.name}</span>`;
+        const controls = document.createElement('div');
+        controls.className = 'product-controls';
+        const minusBtn = document.createElement('button');
+        minusBtn.textContent = '-';
+        minusBtn.addEventListener('click', () => {
+          if (quantities[prod.id] > 0) {
+            quantities[prod.id] -= 1;
+            qtySpan.textContent = quantities[prod.id];
+            updateCustomSummary();
+          }
+        });
+        const qtySpan = document.createElement('span');
+        qtySpan.textContent = '0';
+        const plusBtn = document.createElement('button');
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', () => {
+          quantities[prod.id] += 1;
+          qtySpan.textContent = quantities[prod.id];
+          updateCustomSummary();
+        });
+        controls.appendChild(minusBtn);
+        controls.appendChild(qtySpan);
+        controls.appendChild(plusBtn);
+        row.appendChild(controls);
+        ctrlContainer.appendChild(row);
+      });
+      // summary area
+      const customSummaryDiv = document.getElementById('customSummary');
+      customSummaryDiv.innerHTML = '';
+      // update summary based on quantities
+      function updateCustomSummary() {
+        // compute totals
+        let totals = { calories:0, protein:0, fiber:0 };
+        for (const [id, qty] of Object.entries(quantities)) {
+          const prod = getProduct(id);
+          totals.calories += prod.calories * qty;
+          totals.protein += prod.protein * qty;
+          totals.fiber += (prod.fiber || 0) * qty;
+        }
+        customSummaryDiv.innerHTML = '';
+        // baseline info
+        const baselineDiv = document.createElement('div');
+        baselineDiv.className = 'baseline-info';
+        baselineDiv.textContent = `您的基準：熱量 ${baseline.calories} kcal｜蛋白質 ${baseline.protein} g｜膳食纖維 ${baseline.fiber} g`;
+        customSummaryDiv.appendChild(baselineDiv);
+        // list chosen items with qty>0
+        const chosen = Object.entries(quantities).filter(([_, qty]) => qty > 0);
+        if (chosen.length > 0) {
+          chosen.forEach(([id, qty]) => {
+            const prod = getProduct(id);
+            const div = document.createElement('div');
+            div.className = 'product-card';
+            const tags = prod.value_tags && prod.value_tags.length > 0 ? prod.value_tags.map(t => `<span class="product-tag">${t}</span>`).join('') : '';
+            div.innerHTML = `
+              <div style="flex:1;">
+                <span class="product-name">${prod.name}</span>
+                <div class="product-tags">${tags}</div>
+              </div>
+              <span>x ${qty}</span>
+            `;
+            customSummaryDiv.appendChild(div);
+          });
+        } else {
+          const p = document.createElement('p');
+          p.textContent = '目前未選擇任何產品';
+          customSummaryDiv.appendChild(p);
+        }
+        // progress bars
+        const barsHTML = buildProgressBars(totals, baseline);
+        const barsDiv = document.createElement('div');
+        barsDiv.innerHTML = barsHTML;
+        customSummaryDiv.appendChild(barsDiv);
+      }
+      // initial summary
+      updateCustomSummary();
+    }
+  </script>
+</body>
+</html>
